@@ -10,10 +10,6 @@ export default function Header() {
   const navigate = useNavigate();
   return (
     <>
-      <div className="topbar">
-        <span>🚚 Free shipping on orders over 999 MAD</span>
-        <span className="support">🎧 Need help? <b>1-800-555-0199</b> &nbsp;·&nbsp; 24/7 Support</span>
-      </div>
       <header className="header">
         <Link to="/" className="logo">
           <span className="logo-mark">M</span>
