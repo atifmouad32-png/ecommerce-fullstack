@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
@@ -23,8 +24,8 @@ export default function App() {
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<main><h1>Page introuvable</h1></main>} />
         </Routes>
-        <footer>Projet portfolio — Mouad Atif, OFPPT CFAIJ, Fès. Démonstration : aucune vraie transaction.</footer>
       </div>
+      <Footer />
     </BrowserRouter>
   );
 }
