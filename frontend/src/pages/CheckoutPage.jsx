@@ -4,6 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { createOrder, resetLastOrder } from "../features/orders/ordersSlice";
 import { clearCart, selectCartTotal } from "../features/cart/cartSlice";
 import { formatMAD } from "../api/client";
+import { CheckIcon } from "../components/icons";
 
 export default function CheckoutPage() {
   const dispatch = useDispatch();
@@ -20,7 +21,7 @@ export default function CheckoutPage() {
   if (items.length === 0 && !lastOrder) return <main><h1>Commande</h1><p className="info">Votre panier est vide.</p><Link className="btn btn-primary" to="/">Retour à la boutique</Link></main>;
   if (lastOrder) return (
     <main>
-      <h1>✅ Commande confirmée !</h1>
+      <h1><span style={{ display: "inline-flex", verticalAlign: "-4px", marginRight: ".4rem", color: "#166534" }}><CheckIcon size={28} /></span>Commande confirmée !</h1>
       <p>Merci {lastOrder.customerName}. Votre commande <strong>#{lastOrder._id}</strong> est en préparation.</p>
       <p>Total payé à la livraison : <strong>{formatMAD(lastOrder.total)}</strong></p>
       <p>Livraison à : {lastOrder.address} — Tél : {lastOrder.phone}</p>

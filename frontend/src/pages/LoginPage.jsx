@@ -23,8 +23,8 @@ export default function LoginPage() {
       <h1>Connexion</h1>
       <p className="info">Comptes de démonstration (aucune donnée réelle) :</p>
       <div className="demo-accounts">
-        <button className="btn" onClick={() => quickLogin("demo@boutique.ma", "demo1234")}>👤 Client démo — demo@boutique.ma</button>
-        <button className="btn" onClick={() => quickLogin("admin@boutique.ma", "admin1234")}>🔑 Admin démo — admin@boutique.ma</button>
+        <button className="btn" onClick={() => quickLogin("demo@boutique.ma", "demo1234")}>Client démo — demo@boutique.ma</button>
+        <button className="btn" onClick={() => quickLogin("admin@boutique.ma", "admin1234")}>Admin démo — admin@boutique.ma</button>
       </div>
       {error && <p className="error">{error}</p>}
       <form className="form" onSubmit={submit}>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import useReveal from "../hooks/useReveal";
 
 // Live countdown starting at 02 days / 14 hrs / 36 mins / 48 secs,
 // ticking down every second.
@@ -24,15 +25,14 @@ function useCountdown() {
 
 export default function PromoBanner() {
   const parts = useCountdown();
+  const revealRef = useReveal();
   return (
-    <section className="promo" id="deals">
+    <section ref={revealRef} className="promo reveal" id="deals">
       <div>
         <span className="promo-kicker">Limited Time Offer</span>
-        <h2>
-          Save up to <span className="accent">30%</span>
-        </h2>
+        <h2>Save up to 30%</h2>
         <p>Big savings on top tech picks.</p>
-        <a href="#products" className="btn btn-primary">Shop Deals →</a>
+        <a href="#products" className="btn btn-white">Shop Deals →</a>
       </div>
       <div className="countdown">
         {parts.map((p) => (
