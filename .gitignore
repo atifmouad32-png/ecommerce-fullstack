@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
+
+# Demo-mode data (generated locally at runtime)
+backend/data/db.json
+
+# Build outputs
+dist/
+build/
+
+# OS / editor files
+.DS_Store
+
+# Logs
+*.log
