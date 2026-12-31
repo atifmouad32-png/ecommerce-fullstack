@@ -10,6 +10,10 @@ const DATA_FILE = path.join(__dirname, "..", "data", "db.json");
 let mode = "json"; // "mongo" | "json"
 let Product = null;
 let Order = null;
+// Secours en mémoire : sur un système de fichiers en lecture seule (fonctions
+// serverless Vercel), l'écriture de data/db.json échoue ; les données vivent
+// alors en mémoire pour la durée de vie de l'instance, sans planter.
+let memDb = null;
 
 const productSchema = new mongoose.Schema({
   name: String, category: String, price: Number, oldPrice: { type: Number, default: null },
@@ -23,6 +27,7 @@ const orderSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 function loadJson() {
+  if (memDb) return memDb;
   try {
     if (fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   } catch { /* fichier corrompu : on réinitialise avec les données de démo */ }
@@ -34,8 +39,14 @@ function loadJson() {
   return data;
 }
 function saveJson(data) {
-  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  try {
+    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  } catch {
+    // Système de fichiers en lecture seule (serverless) : on garde les
+    // données en mémoire pour la durée de vie de l'instance.
+    memDb = data;
+  }
 }
 const toPublic = (p) => (p && p.toObject ? p.toObject() : p);
 

@@ -1,0 +1,30 @@
+// Configuration de l'application Express (sans écoute réseau).
+// Utilisée telle quelle par server.js en local et par api/index.js sur Vercel.
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const { store } = require("./store");
+const { login } = require("./auth");
+
+const app = express();
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+app.use(express.json());
+
+app.get("/api/health", (req, res) =>
+  res.json({ status: "ok", mode: store.mode, message: "API e-commerce en ligne." }));
+
+app.post("/api/auth/login", async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) return res.status(400).json({ message: "Email et mot de passe requis." });
+  const result = await login(email, password);
+  if (!result) return res.status(401).json({ message: "Email ou mot de passe incorrect." });
+  res.json(result);
+});
+
+app.use("/api/products", require("./routes/products"));
+app.use("/api/orders", require("./routes/orders"));
+
+app.use((req, res) => res.status(404).json({ message: "Route introuvable." }));
+app.use((err, req, res, next) => { console.error(err); res.status(500).json({ message: "Erreur serveur." }); });
+
+module.exports = app;
